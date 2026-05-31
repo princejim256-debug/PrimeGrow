@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PrimeGrow Investment</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f4f6fb;
+padding-bottom:100px;
+}
+
+.header{
+background:linear-gradient(135deg,#071b34,#0e4ea8);
+padding:25px;
+color:white;
+border-bottom-left-radius:30px;
+border-bottom-right-radius:30px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo-icon{
+width:60px;
+height:60px;
+background:white;
+border-radius:16px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:25px;
+color:#0e4ea8;
+}
+
+.hero{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:20px;
+color:#111;
+}
+
+.balance{
+font-size:36px;
+font-weight:800;
+color:#0e4ea8;
+margin-top:10px;
+}
+
+.notice{
+margin-top:15px;
+background:#edf4ff;
+padding:15px;
+border-radius:15px;
+}
+
+.actions{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+padding:20px;
+}
+
+.action{
+background:white;
+padding:18px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.products{
+padding:15px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+.card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.badge{
+display:inline-block;
+padding:6px 12px;
+background:#edf4ff;
+color:#0e4ea8;
+border-radius:20px;
+font-size:12px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.buy-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+background:#0e4ea8;
+color:white;
+font-weight:700;
+margin-top:15px;
+}
+
+.auth{
+padding:20px;
+}
+
+.auth input{
+width:100%;
+padding:14px;
+margin-bottom:12px;
+border-radius:12px;
+border:1px solid #ddd;
+}
+
+@media(max-width:768px){
+
+.products{
+grid-template-columns:1fr;
+}
+
+.actions{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+
+<div class="logo-icon">
+<i class="fa-solid fa-chart-line"></i>
+</div>
+
+<div>
+<h2>PrimeGrow</h2>
+<p>Smart Investment Platform</p>
+</div>
+
+</div>
+
+<div class="hero">
+
+<h4>Total Balance</h4>
+
+<div class="balance" id="balance">
+₦0
+</div>
+
+<div class="notice">
+
+🎁 Welcome Bonus ₦350
+
+<br><br>
+
+💸 Minimum Withdrawal ₦700
+
+</div>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<div class="action">
+<i class="fa-solid fa-wallet"></i>
+<p>Deposit</p>
+</div>
+
+<div class="action">
+<i class="fa-solid fa-money-bill-transfer"></i>
+<p>Withdraw</p>
+</div>
+
+<div class="action">
+<i class="fa-solid fa-users"></i>
+<p>Team</p>
+</div>
+
+<div class="action">
+<i class="fa-solid fa-user"></i>
+<p>Profile</p>
+</div>
+
+</div>
+
+<div class="auth">
+
+<h3>Create Account / Login</h3>
+
+<input id="email" type="email" placeholder="Email">
+
+<input id="password" type="password" placeholder="Password">
+
+<button class="buy-btn" onclick="registerUser()">
+Create Account
+</button>
+
+<button class="buy-btn" onclick="loginUser()">
+Login
+</button>
+
+</div>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854">
+<div class="card-content">
+<div class="badge">Starter • 60 Days</div>
+<h3>Mini Farm</h3>
+<p>₦2,000</p>
+<p>Daily ₦350</p>
+<button class="buy-btn">Invest Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399">
+<div class="card-content">
+<div class="badge">Basic • 60 Days</div>
+<h3>Poultry Farm</h3>
+<p>₦5,000</p>
+<p>Daily ₦900</p>
+<button class="buy-btn">Invest Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+<div class="card-content">
+<div class="badge">Premium • 60 Days</div>
+<h3>Rice Farm</h3>
+<p>₦10,000</p>
+<p>Daily ₦2,000</p>
+<button class="buy-btn">Invest Now</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40">
+<div class="card-content">
+<div class="badge">Coming Soon • 90 Days</div>
+<h3>Prime Gold Plan</h3>
+<p>₦50,000</p>
+<button class="buy-btn">Coming Soon</button>
+</div>
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.2.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword
+}
+from "https://www.gstatic.com/firebasejs/12.2.0/firebase-auth.js";
+
+import {
+getDatabase,
+ref,
+set,
+get
+}
+from "https://www.gstatic.com/firebasejs/12.2.0/firebase-database.js";
+
+const firebaseConfig={
+
+apiKey:"AIzaSyCkHm9Bn0fekxEjQOSOlqpmQruV23Y5OGc",
+authDomain:"primegrow-30a45.firebaseapp.com",
+databaseURL:"https://primegrow-30a45-default-rtdb.europe-west1.firebasedatabase.app",
+projectId:"primegrow-30a45",
+storageBucket:"primegrow-30a45.firebasestorage.app",
+messagingSenderId:"60078923015",
+appId:"1:60078923015:web:046b04e6f1301646a079a2"
+
+};
+
+const app=initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+
+const db=getDatabase(app);
+
+window.registerUser=async()=>{
+
+try{
+
+const email=document.getElementById("email").value;
+
+const password=document.getElementById("password").value;
+
+const user=
+await createUserWithEmailAndPassword(
+auth,email,password
+);
+
+await set(
+ref(db,"users/"+user.user.uid),
+{
+email:email,
+balance:350,
+withdrawMin:700
+}
+);
+
+alert("Account created + ₦350");
+
+}catch(error){
+
+alert(error.message);
+
+}
+
+};
+
+window.loginUser=async()=>{
+
+try{
+
+const email=document.getElementById("email").value;
+
+const password=document.getElementById("password").value;
+
+const user=
+await signInWithEmailAndPassword(
+auth,email,password
+);
+
+const snap=
+await get(
+ref(db,"users/"+user.user.uid)
+);
+
+if(snap.exists()){
+
+document.getElementById("balance")
+.innerHTML="₦"+snap.val().balance;
+
+}
+
+alert("Login successful");
+
+}catch(error){
+
+alert(error.message);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
